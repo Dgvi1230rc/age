@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Verification Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 380px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .password {
+            display: flex;
+            gap: 5px;
+        }
+
+        .password input {
+            flex: 1;
+        }
+
+        .password button {
+            width: 60px;
+            margin-top: 6px;
+            border: none;
+            background: #ddd;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .terms {
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .terms input {
+            width: auto;
+        }
+
+        button.submit {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button.reset {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            background: #ddd;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #ageDisplay {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🔞 Age Verification</h2>
+
+    <form onsubmit="return verifyAge()">
+
+        <label>Full Name</label>
+        <input type="text" id="name"
+               placeholder="Enter your name" required>
+
+        <label>Email</label>
+        <input type="email" id="email"
+               placeholder="Enter your email" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob"
+               onchange="calculateAge()" required>
+
+        <div id="ageDisplay"></div>
+
+        <label>Password</label>
+
+        <div class="password">
+            <input type="password" id="password"
+                   placeholder="Enter password"
+                   minlength="6" required>
+
+            <button type="button"
+                    onclick="showPassword()">👁️</button>
+        </div>
+
+        <div class="terms">
+            <input type="checkbox" id="terms">
+            I agree to the Terms & Conditions
+        </div>
+
+        <button class="submit" type="submit">
+            Verify & Register
+        </button>
+
+        <button class="reset" type="reset"
+                onclick="resetForm()">
+            Reset
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+</div>
+
+<script>
+
+function calculateAge() {
+
+    let dob = new Date(document.getElementById("dob").value);
+    let today = new Date();
+
+    let age = today.getFullYear() - dob.getFullYear();
+
+    let month = today.getMonth() - dob.getMonth();
+
+    if (month < 0 ||
+        (month === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+
+    let display = document.getElementById("ageDisplay");
+
+    if (age >= 0) {
+        display.innerHTML = "Your age: " + age;
+
+        if (age >= 18) {
+            display.style.color = "green";
+        } else {
+            display.style.color = "red";
+        }
+    }
+}
+
+
+function verifyAge() {
+
+    let name = document.getElementById("name").value;
+    let dob = new Date(document.getElementById("dob").value);
+    let terms = document.getElementById("terms").checked;
+
+    let today = new Date();
+
+    let age = today.getFullYear() - dob.getFullYear();
+
+    let month = today.getMonth() - dob.getMonth();
+
+    if (month < 0 ||
+        (month === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+
+    let message = document.getElementById("message");
+
+    if (age < 18) {
+
+        message.innerHTML =
+            "❌ Access Denied. You must be 18 or older.";
+
+        message.style.color = "red";
+
+        return false;
+    }
+
+    if (!terms) {
+
+        message.innerHTML =
+            "⚠️ Please accept the Terms & Conditions.";
+
+        message.style.color = "orange";
+
+        return false;
+    }
+
+    message.innerHTML =
+        "✅ Welcome " + name + "! Access Granted.";
+
+    message.style.color = "green";
+
+    return false;
+}
+
+
+function showPassword() {
+
+    let password =
+        document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+
+
+function resetForm() {
+
+    document.getElementById("message").innerHTML = "";
+    document.getElementById("ageDisplay").innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
